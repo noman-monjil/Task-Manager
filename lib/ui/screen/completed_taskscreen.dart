@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/appcolor.dart';
+import '../widget/taskcard.dart';
+
 class completedtaskscreen extends StatefulWidget {
   const completedtaskscreen({super.key});
 
@@ -10,15 +13,15 @@ class completedtaskscreen extends StatefulWidget {
 class _completedtaskscreenState extends State<completedtaskscreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body:Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("COMPLETED TASK SCRioyuyuuuhihEEN"),
-          ],
-        ),
-      )
+    return  ListView.separated(
+      itemBuilder: (context, int) {
+        return task_card();
+      },
+      separatorBuilder: (context, int) {
+        return SizedBox(height: 5);
+      },
+      itemCount: 7,
     );
   }
 }
+
